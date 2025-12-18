@@ -1,0 +1,30 @@
+ [React UI]
+     |
+     | (on load)                     [JSPrintManager Desktop]
+     |------------------------------>| start()/getPrinters()
+     |<------------------------------| printer list
+     |
+ [User clicks "Complete payment"]
+     |
+     v
+ [simulatePayment()] --logs--> {[frontend] payment}
+     |
+     v
+ [fetch POST /payments/receipt] --> {payload}
+     |
+     |----> [Express] logs payload & order
+             |
+             v
+          buildReceipt()
+             |
+             v
+        Receipt text + ESC/POS
+             |
+     <------- response logged on both sides
+     |
+     v
+ [JSPrintManager ClientPrintJob]
+     |
+     |----> Silent print to stored printer
+     |
+  (optional POST /print for auditing logs receipt content)
